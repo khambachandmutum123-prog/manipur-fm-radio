@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manipur Local FM Radio Directory</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #202938;
+}
+
+header {
+    background: linear-gradient(135deg, #8A1538, #bd3158);
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    margin-bottom: 25px;
+    outline-color: #8A1538;
+}
+
+.stats {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.stats strong {
+    color: #8A1538;
+    font-size: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+th {
+    background: #8A1538;
+    color: white;
+    padding: 17px;
+    text-align: left;
+}
+
+td {
+    padding: 17px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+    background: #fff6f8;
+}
+
+.frequency {
+    background: #fce8ee;
+    color: #8A1538;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 11px 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📻 Manipur Local FM Radio</h1>
+    <p>Discover local radio stations across Manipur</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <strong id="count">7</strong>
+        <p>Radio Stations Listed</p>
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Search radio station or location..."
+        onkeyup="searchRadio()"
+    >
+
+    <table>
+        <thead>
+            <tr>
+                <th>Radio Channel</th>
+                <th>Frequency</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+
+        <tbody id="radioList">
+
+            <tr>
+                <td>Akashvani Imphal – Sangai</td>
+                <td><span class="frequency">103.5 FM</span></td>
+                <td>Imphal</td>
+            </tr>
+
+            <tr>
+                <td>Akashvani Imphal – Kangla</td>
+                <td><span class="frequency">882 AM</span></td>
+                <td>Imphal</td>
+            </tr>
+
+            <tr>
+                <td>Radio Nongin</td>
+                <td><span class="frequency">90.8 FM</span></td>
+                <td>Imphal</td>
+            </tr>
+
+            <tr>
+                <td>Radio Loktak</td>
+                <td><span class="frequency">90.4 FM</span></td>
+                <td>Uchiwa</td>
+            </tr>
+
+            <tr>
+                <td>91.2 Diamond Radio</td>
+                <td><span class="frequency">91.2 FM</span></td>
+                <td>Khongjom</td>
+            </tr>
+
+            <tr>
+                <td>Wahong Radio</td>
+                <td><span class="frequency">90.0 FM</span></td>
+                <td>Thoubal</td>
+            </tr>
+
+            <tr>
+                <td>Ching Ching Radio</td>
+                <td><span class="frequency">89.6 FM</span></td>
+                <td>Kakching</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <p id="noResults" style="display:none;text-align:center;padding:25px;">
+        No radio stations found.
+    </p>
+
+</div>
+
+<footer>
+    © 2026 Manipur Local FM Radio Directory
+    <br><br>
+    A directory of radio stations in Manipur.
+</footer>
+
+<script>
+function searchRadio() {
+    let input = document.getElementById("search")
+        .value.toLowerCase();
+
+    let rows = document.querySelectorAll("#radioList tr");
+    let count = 0;
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            row.style.display = "";
+            count++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+
+    document.getElementById("count").innerText = count;
+
+    document.getElementById("noResults").style.display =
+        count === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>
